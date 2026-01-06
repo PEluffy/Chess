@@ -1,0 +1,90 @@
+:root {
+  /* Colors */
+  --black-color: #000000;
+  --white-color: #ffffff;
+  --nav-text-color: #ffffff;
+
+  /* Layout Dimensions */
+  --container-max-width: 1080px;
+  --table-width: 900px;
+  --cell-size: 80px;
+
+  /* Typography & Spacing */
+  --base-font-size: 16px;
+  --main-margin-top: 5px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--base-font-size);
+}
+
+/* Responsive Font Scaling */
+@media (max-width: 1024px) {
+  html {
+    font-size: 15px;
+  }
+}
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
+@media (max-width: 480px) {
+  html {
+    font-size: 12px;
+  }
+}
+
+body {
+  width: var(--container-max-width);
+  margin: 0 auto;
+}
+
+nav {
+  background-color: var(--black-color);
+  color: var(--nav-text-color);
+}
+
+ul {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+}
+
+#main {
+  margin-top: var(--main-margin-top);
+}
+
+.box {
+  width: var(--cell-size);
+  height: var(--cell-size);
+}
+
+/* Checkerboard Pattern Logic */
+tr:nth-child(even) td:nth-child(odd),
+tr:nth-child(odd) td:nth-child(even) {
+  background-color: var(--black-color);
+  color: var(--white-color);
+}
+
+tr:nth-child(odd) td:nth-child(odd),
+tr:nth-child(even) td:nth-child(even) {
+  background-color: var(--white-color);
+}
+
+table {
+  width: var(--table-width);
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+a {
+  text-decoration: none;
+  color: var(--nav-text-color);
+}
