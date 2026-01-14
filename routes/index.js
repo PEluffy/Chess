@@ -29,6 +29,7 @@ router.get("/", function (req, res, next) {
 
   res.render("index", {
     title: "Chess Board",
+    pov: "white",
   });
 });
 
