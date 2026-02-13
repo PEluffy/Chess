@@ -6,99 +6,13 @@
   </head>
   <body>
     <div id="main">
+      {{{renderChessBoard pov}}}
     </div>
-    <script src="/javascripts/chess.js"></script>
+    <script src="/javascripts/chess.js">
+
+    </script>
     <script>
-      renderChessBoard("{{pov}}");
+      placePieces("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR");
     </script>
   </body>
 </html>
-{{! <table>
-        <tr>
-          <td class="box">A8</td>
-          <td class="box">B8</td>
-          <td class="box">C8</td>
-          <td class="box">D8</td>
-          <td class="box">E8</td>
-          <td class="box">F8</td>
-          <td class="box">G8</td>
-          <td class="box">H8</td>
-        </tr>
-        <!-- Row 7 -->
-        <tr>
-          <td class="box">A7</td>
-          <td class="box">B7</td>
-          <td class="box">C7</td>
-          <td class="box">D7</td>
-          <td class="box">E7</td>
-          <td class="box">F7</td>
-          <td class="box">G7</td>
-          <td class="box">H7</td>
-        </tr>
-        <!-- Row 6 -->
-        <tr>
-          <td class="box">A6</td>
-          <td class="box">B6</td>
-          <td class="box">C6</td>
-          <td class="box">D6</td>
-          <td class="box">E6</td>
-          <td class="box">F6</td>
-          <td class="box">G6</td>
-          <td class="box">H6</td>
-        </tr>
-        <!-- Row 5 -->
-        <tr>
-          <td class="box">A5</td>
-          <td class="box">B5</td>
-          <td class="box">C5</td>
-          <td class="box">D5</td>
-          <td class="box">E5</td>
-          <td class="box">F5</td>
-          <td class="box">G5</td>
-          <td class="box">H5</td>
-        </tr>
-        <!-- Row 4 -->
-        <tr>
-          <td class="box">A4</td>
-          <td class="box">B4</td>
-          <td class="box">C4</td>
-          <td class="box">D4</td>
-          <td class="box">E4</td>
-          <td class="box">F4</td>
-          <td class="box">G4</td>
-          <td class="box">H4</td>
-        </tr>
-        <!-- Row 3 -->
-        <tr>
-          <td class="box">A3</td>
-          <td class="box">B3</td>
-          <td class="box">C3</td>
-          <td class="box">D3</td>
-          <td class="box">E3</td>
-          <td class="box">F3</td>
-          <td class="box">G3</td>
-          <td class="box">H3</td>
-        </tr>
-        <!-- Row 2 -->
-        <tr>
-          <td class="box">A2</td>
-          <td class="box">B2</td>
-          <td class="box">C2</td>
-          <td class="box">D2</td>
-          <td class="box">E2</td>
-          <td class="box">F2</td>
-          <td class="box">G2</td>
-          <td class="box">H2</td>
-        </tr>
-        <!-- Row 1 -->
-        <tr>
-          <td class="box">A1</td>
-          <td class="box">B1</td>
-          <td class="box">C1</td>
-          <td class="box">D1</td>
-          <td class="box">E1</td>
-          <td class="box">F1</td>
-          <td class="box">G1</td>
-          <td class="box">H1</td>
-        </tr>
-      </table> }}

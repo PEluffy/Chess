@@ -3,11 +3,14 @@
   --black-color: #000000;
   --white-color: #ffffff;
   --nav-text-color: #ffffff;
+  --light-green: #f0f1c0;
+  --dark-green: #5d9967;
 
   /* Layout Dimensions */
   --container-max-width: 1080px;
   --table-width: 900px;
   --cell-size: 80px;
+  --piece-size: 60px;
 
   /* Typography & Spacing */
   --base-font-size: 16px;
@@ -64,18 +67,38 @@ ul {
 .box {
   width: var(--cell-size);
   height: var(--cell-size);
+  font-size: var(--piece-size);
+  text-align: center;
+  position: relative;
+}
+.label {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  font-size: 10px; /* Small text for the coordinate */
+  color: gray;
+  pointer-events: none; /* Makes sure the label doesn't block clicks */
 }
 
 /* Checkerboard Pattern Logic */
 tr:nth-child(even) td:nth-child(odd),
 tr:nth-child(odd) td:nth-child(even) {
-  background-color: var(--black-color);
-  color: var(--white-color);
+  background-color: var(--dark-green);
 }
 
 tr:nth-child(odd) td:nth-child(odd),
 tr:nth-child(even) td:nth-child(even) {
-  background-color: var(--white-color);
+  background-color: var(--light-green);
+}
+
+.selected-piece {
+  background-color: #7b61ff !important; /* Purple */
+}
+
+/* The valid target squares returned by the VSR service */
+.highlight {
+  background-color: #fce15a !important; /* Yellow */
+  cursor: pointer;
 }
 
 table {
