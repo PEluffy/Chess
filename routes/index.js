@@ -1,76 +1,102 @@
 var express = require("express");
 var router = express.Router();
-
-const DEFAULT_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-let currentFen = DEFAULT_FEN;
+const { withGameState } = require("../helpers/gameState");
 
 /* GET home page. */
-router.get("/", function (req, res, next) {
-  res.render("index", {
-    title: "Chess Board",
-    pov: "white",
+router.get("/", function (req, res) {
+  withGameState(req, res, (gameState) => {
+    res.render("index", {
+      title: "Chess Board",
+      pov: "white",
+      fen: gameState.fen,
+    });
   });
 });
 /* TASK 2.1: Get possible moves for a specific square */
 router.get("/moves/:square", function (req, res) {
-  const moveGen = req.app.get("moveGen");
-  const requestedSquare = req.params.square.toUpperCase();
+  withGameState(req, res, (gameState) => {
+    const moveGen = req.app.get("moveGen");
+    const requestedSquare = req.params.square.toUpperCase();
 
-  const requestData = {
-    current_board: {
-      // Added the missing FEN parameters
-      fen: currentFen,
-    },
-    from: requestedSquare,
-  };
-
-  moveGen.getPossibleMoves(requestData, (err, response) => {
-    if (err) {
-      console.error("VSR Error:", err);
-      // This will help you see the exact string the server rejected
-      return res.status(500).json({ error: err.details });
-    }
-    res.json(response);
-  });
-});
-
-router.get("/engine/validate", function (req, res, next) {
-  let moveGen = req.app.get("moveGen");
-  let from = String(req.query.from || "").toUpperCase();
-  let to = String(req.query.to || "").toUpperCase();
-
-  const requestData = {
-    move_to_validate: {
-      board_before_move: {
-        fen: currentFen,
+    const requestData = {
+      current_board: {
+        fen: gameState.fen,
       },
-      from,
-      to,
-    },
-  };
-  console.log(requestData);
+      from: requestedSquare,
+    };
 
-  moveGen.validate(requestData, (err, response) => {
-    if (err) {
-      console.error("VSR Error:", err);
-      return res.status(500).json({ error: err.details || "VSR error" });
-    }
-
-    const nextFen =
-      response &&
-      response.validated_move &&
-      response.validated_move.board_after_move
-        ? response.validated_move.board_after_move.fen
-        : null;
-    if (nextFen) {
-      currentFen = nextFen;
-    }
-    console.log(nextFen);
-    res.json(response);
+    moveGen.getPossibleMoves(requestData, (err, response) => {
+      if (err) {
+        console.error("VSR Error:", err);
+        return res.status(500).json({ error: err.details });
+      }
+      res.json(response);
+    });
   });
 });
 
-router.get("/news", function (req, res, next) {
+router.get("/engine/validate", function (req, res) {
+  withGameState(req, res, (gameState) => {
+    let moveGen = req.app.get("moveGen");
+    let from = String(req.query.from || "").toUpperCase();
+    let to = String(req.query.to || "").toUpperCase();
+
+    const requestData = {
+      move_to_validate: {
+        board_before_move: {
+          fen: gameState.fen,
+        },
+        from,
+        to,
+      },
+    };
+
+    moveGen.validate(requestData, (err, response) => {
+      if (err) {
+        console.error("VSR Error:", err);
+        return res.status(500).json({ error: err.details || "VSR error" });
+      }
+      const nextFen =
+        response &&
+        response.validated_move &&
+        response.validated_move.board_after_move
+          ? response.validated_move.board_after_move.fen
+          : null;
+      if (nextFen) {
+        gameState.fen = nextFen;
+      }
+      res.json(response);
+    });
+  });
+});
+
+router.get("/engine/play", function (req, res) {
+  withGameState(req, res, (gameState) => {
+    let moveGen = req.app.get("moveGen");
+    const requestData = {
+      current_board: {
+        fen: gameState.fen,
+      },
+    };
+    moveGen.play(requestData, (err, response) => {
+      if (err) {
+        console.error("VSR Error:", err);
+        return res.status(500).json({ error: err.details || "VSR error" });
+      }
+
+      const nextFen =
+        response && response.move_made && response.move_made.board_after_move
+          ? response.move_made.board_after_move.fen
+          : null;
+      if (nextFen) {
+        gameState.fen = nextFen;
+      }
+
+      res.json(response);
+    });
+  });
+});
+router.get("/news", function (req, res) {
   res.render("news", { title: "Chess news" });
 });
 

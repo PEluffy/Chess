@@ -82,6 +82,11 @@ document.addEventListener("DOMContentLoaded", () => {
         currentFen = newFen;
         clearBoard();
         placePieces(currentFen);
+
+        const engineFenResponse = await enginePlay(currentFen);
+        const engineFen = engineFenResponse.move_made.board_after_move.fen;
+        clearBoard();
+        placePieces(engineFen);
         return;
       }
       //if click is not in the targets
@@ -182,5 +187,16 @@ async function validateMove(from, to) {
   let url_params = new URLSearchParams(`from=${from}&to=${to}`);
   let res = await fetch("/engine/validate?" + url_params.toString(), data);
   let json = await res.json();
+  return json;
+}
+async function enginePlay(fen) {
+  let data = {
+    method: "GET",
+  };
+  let url_params = new URLSearchParams(`fen=${fen}`);
+  let res = await fetch("/engine/play?" + url_params.toString(), data);
+  let json = await res.json();
+  console.log("move made by engine ");
+  console.log(json);
   return json;
 }
